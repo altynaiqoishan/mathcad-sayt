@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mathcad-ты нөлден бастау</title>
+<meta name="claude:search" content="Қазақ тіліндегі оқу сайты: ЖОО студенттеріне Mathcad Prime бағдарламасын нөлден үйретеді және оны ықтималдық есептерінде қолдануды көрсетеді. Орнату нұсқаулығы, пернелер анықтамасы, қадамдық сабақтар, Монте-Карло тренажері, өзін-өзі тексеру тесті және 10 тапсырманың дайын парақтары бар. Mathcad оқулығы, интерактивті нұсқаулық, шпаргалка.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700;800&family=Inter:wght@400;500;600&family=Noto+Serif:ital,wght@0,400;1,400&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1a24);--ink:light-dark(#14212e,#e6edf3);--mute:light-dark(#516170,#9fb0bf);--blue:#1f5fa8;--deep:light-dark(#0e2f52,#0a2238);--paper:light-dark(#f4f8fc,#13222f);--line:light-dark(#d5e1ec,#263849);--orange:#e8833a;--green:#2e9e5b;--card:light-dark(#ffffff,#172634)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Inter Tight",Inter,sans-serif;line-height:1.08;margin:0 0 .4em}
+h2{font-size:clamp(28px,4vw,40px)}h3{font-size:20px;line-height:1.25}
+p{margin:0 0 .9em}a{color:var(--blue)}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+section{padding:64px 0;scroll-margin-top:64px}
+.lead{font-size:18px;color:var(--mute);max-width:68ch}
+kbd{font:600 14px/1 Inter,sans-serif;display:inline-block;padding:6px 9px;border-radius:7px;background:var(--card);border:1px solid var(--line);border-bottom-width:3px;color:var(--ink);white-space:nowrap}
+.mc{font-family:"Noto Serif","Cambria Math",serif;font-style:italic;font-size:17px;white-space:nowrap}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 20px;border-radius:10px;border:0;font:600 16px Inter,sans-serif;cursor:pointer;text-decoration:none}
+.btn:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--orange);outline-offset:2px}
+pre,.scroll{overflow-x:auto}html{scroll-padding-top:72px;scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+.sheet{background:#fff;color:#111;border-radius:8px;padding:16px 18px;background-image:linear-gradient(#dfe8f3 1px,transparent 1px),linear-gradient(90deg,#dfe8f3 1px,transparent 1px);background-size:16px 16px;border:1px solid #c9d6e4;font-family:"Noto Serif","Cambria Math",serif;font-style:italic;font-size:16px;line-height:2.1;overflow:hidden}
+.sheet div{white-space:pre;overflow:hidden;text-overflow:ellipsis}.sheet .r{color:#1f5fa8}
+.win{background:#f3f3f3;border-radius:12px;overflow:hidden;box-shadow:0 24px 60px #0007;color:#222;font:13px Inter,sans-serif}
+.win .tb{display:flex;gap:2px;flex-wrap:wrap;background:#fafafa;padding:6px 8px 0;border-bottom:1px solid #ccc}.win .tb span{padding:6px 10px;border-radius:6px 6px 0 0}.win .tb .on{background:#fff;border:1px solid #ccc;border-bottom-color:#fff;color:#1f5fa8;font-weight:600}
+.win .rib{display:flex;gap:16px;padding:10px 14px;background:#fff;border-bottom:1px solid #ddd;flex-wrap:wrap;color:#444}.win .rib b{display:grid;place-items:center;width:34px;height:30px;border-radius:6px;background:#eef3f9;color:#1f5fa8;font:600 17px "Noto Serif",serif;margin:0 auto 2px}.win .rib div{text-align:center;font-size:12px}
+.win .page{background:#8a8a8a;padding:18px 26px}.win .sb{display:flex;justify-content:space-between;padding:6px 12px;font-size:12px;background:#f3f3f3;color:#555}
+</style>
+</head>
+<body>
+
+<style>
+nav{position:sticky;top:0;z-index:5;background:var(--deep);color:#fff}
+nav .wrap{display:flex;gap:6px;align-items:center;overflow-x:auto;white-space:nowrap;height:56px}
+nav b{font-family:"Inter Tight",Inter,sans-serif;margin-right:12px;flex:none}
+nav a{color:#cfe0f2;text-decoration:none;padding:8px 10px;border-radius:8px;font-size:15px;flex:none}
+nav a:hover{background:#ffffff1a;color:#fff}
+</style>
+<nav><div class="wrap"><b>Mathcad · бастау</b>
+<a href="#ornatu">Орнату</a><a href="#tereze">Терезе</a><a href="#erezheler">5 ереже</a><a href="#perneler">Пернелер</a><a href="#sabaq">Сабақтар</a><a href="#trenazher">Тренажер</a><a href="#test">Тест</a><a href="#tapsyrmalar">Тапсырмалар</a><a href="#qateler">Қателер</a></div></nav>
+
+<style>
+.hero{background:var(--deep);color:#fff;padding:56px 0 64px;background-image:linear-gradient(#ffffff10 1px,transparent 1px),linear-gradient(90deg,#ffffff10 1px,transparent 1px);background-size:22px 22px}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:40px;align-items:center}
+.hero h1{font-size:clamp(34px,5vw,52px);color:#fff}
+.hero p{color:#cfe0f2;font-size:18px;max-width:52ch}
+.hero .btn.main{background:var(--orange);color:#1b1006}.hero .btn.sec{background:#ffffff1f;color:#fff}
+.shot{background:#fff;border-radius:12px;padding:6px;box-shadow:0 24px 60px #0007}
+.shot img{display:block;width:100%;border-radius:8px}
+.facts{display:flex;flex-wrap:wrap;gap:22px;margin-top:26px}
+.facts div{font-size:14px;color:#cfe0f2}.facts strong{display:block;font:800 28px "Inter Tight",Inter,sans-serif;color:#fff}
+@media(max-width:860px){.hero .wrap{grid-template-columns:minmax(0,1fr)}}
+</style>
+<header class="hero" id="bastau"><div class="wrap">
+<div>
+<h1>Mathcad-ты нөлден бастау: ықтималдық есептері</h1>
+<p>Mathcad-ты бұрын ашпаған студентке арналған нұсқаулық. Бағдарламаны орнатудан бастап, Монте-Карло модельдеуі бар алғашқы парақты өз бетіңізше жасауға дейін қадам-қадаммен үйретеді.</p>
+<div style="display:flex;gap:12px;flex-wrap:wrap"><a class="btn main" href="#sabaq">1-сабақтан бастау</a><a class="btn sec" href="#tapsyrmalar">Дайын парақтар</a></div>
+<div class="facts"><div><strong>8</strong>құрал жеткілікті</div><div><strong>3</strong>қадамдық сабақ</div><div><strong>10</strong>тапсырма парағы</div></div>
+</div>
+<div class="win" role="img" aria-label="Mathcad Prime терезесінің сызбасы: жоғарыда таспа, ортада формулалар жазылған тор парақ">
+<div class="tb"><span class="on">Математика</span><span>Ввод/вывод</span><span>Функции</span><span>Матрицы/таблицы</span><span>Графики</span><span>Расчет</span><span>Документ</span></div>
+<div class="rib"><div><b>Σ</b>Операторы</div><div><b>β</b>Символы</div><div><b>π</b>Константы</div><div><b>A</b>Текстовое поле</div></div>
+<div class="page"><div class="sheet"><div>N := 1000 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; i := 0..N − 1</div><div>t := runif(N, 0, 10)</div><div>f := (1/N)·Σ<sub>i</sub> (t<sub>i</sub> ≤ 3)</div><div class="r">f = 0.306 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; P := 3/10 &nbsp;&nbsp; P = 0.3</div></div></div>
+<div class="sb"><span>1 / 1 &nbsp; ● AUTO</span><span>100 %</span></div></div>
+</div></header>
+
+<style>
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;counter-reset:s;margin-top:28px}
+.steps li{list-style:none;background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:20px;counter-increment:s}
+.steps li::before{content:counter(s);display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:var(--blue);color:#fff;font:700 17px "Inter Tight",Inter,sans-serif;margin-bottom:12px}
+.steps ul{padding:0;margin:0}
+@media(max-width:900px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:520px){.steps{grid-template-columns:minmax(0,1fr)}}
+.note{border-left:4px solid var(--orange);background:light-dark(#fdf0e6,#2a2016);padding:14px 18px;border-radius:0 10px 10px 0;margin-top:22px}
+</style>
+<section id="ornatu"><div class="wrap">
+<h2>Бағдарламаны тегін орнату</h2>
+<p class="lead">Сайттағы барлық сабақ пен парақ PTC Mathcad Prime-ның тегін нұсқасы – Mathcad Express-те жасалған. Ақылы нұсқа қажет емес.</p>
+<ul class="steps">
+<li><h3>Сайтқа кіру</h3><p>Ресми сайтқа өтіп (<a href="https://www.mathcad.com">mathcad.com</a>), тегін нұсқаны (Mathcad Express / Free Download) таңдаңыз.</p></li>
+<li><h3>Тіркелу</h3><p>Ашылған формаға аты-жөніңізді, поштаңызды толтырып, PTC тіркелгісін (account) жасаңыз. Құпиясөзді өзіңіз ойлап табасыз.</p></li>
+<li><h3>Орнату</h3><p>Жүктелген орнатқышты іске қосыңыз. Компьютер .NET Desktop Runtime сұраса, оны да орнатыңыз – онсыз бағдарлама ашылмайды.</p></li>
+<li><h3>Лицензия</h3><p>Алғаш ашқанда лицензия терезесінде <b>Express</b> нұсқасын таңдап, PTC тіркелгіңізбен кіріңіз.</p></li>
+</ul>
+<p class="note">Express нұсқасында кейбір «кеңейтілген» функциялар жабық (mean, dbinom, pnorm, root т.б.) – оларды бассаңыз, «расширенная возможность» деген хабар шығады. Біздің парақтарда олар қолданылмайды: формулалар combin, exp және интеграл арқылы қолмен жазылады.</p>
+</div></section>
+
+<style>
+#tereze{background:var(--paper)}
+.ui{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:28px;align-items:start}
+.ribbon{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0 20px}
+.ribbon button{min-height:44px;padding:0 14px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:500 15px Inter;cursor:pointer}
+.ribbon button[aria-pressed=true]{background:var(--blue);color:#fff;border-color:var(--blue)}
+.tabinfo{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;min-height:170px}
+.parts{display:grid;gap:10px;margin:0;padding:0}
+.parts li{list-style:none;display:grid;grid-template-columns:34px minmax(0,1fr);gap:10px;align-items:start}
+.parts span{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--orange);color:#1b1006;font-weight:700;font-size:14px}
+@media(max-width:860px){.ui{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="tereze"><div class="wrap">
+<h2>Терезе неден тұрады</h2>
+<p class="lead">Жоғарыда – таспа (лента) қойындылары, ортада – тор сызылған жұмыс парағы. Қойындыны басып, онда не бар екенін қараңыз.</p>
+<div class="ui">
+<div>
+<div class="ribbon" id="ribbon"></div>
+<div class="tabinfo" id="tabinfo" aria-live="polite"></div>
+</div>
+<ol class="parts">
+<li><span>1</span><div><b>Жұмыс парағы.</b> Тордың кез келген жерін шертіп, жаза бастаңыз – сол жерде формула (аймақ) пайда болады.</div></li>
+<li><span>2</span><div><b>Қызыл түс</b> – қате: айнымалы анықталмаған немесе белгі дұрыс емес. Тінтуірді үстіне апарсаңыз, себебі жазылады.</div></li>
+<li><span>3</span><div><b>Ретпен оқылады:</b> Mathcad парақты жоғарыдан төменге, солдан оңға оқиды. Айнымалыны қолданбас бұрын <i>жоғарырақ</i> анықтаңыз.</div></li>
+<li><span>4</span><div><b>Масштаб</b> оң жақ төменгі бұрыштағы жүгірткіде. Парақ сыймаса, 80–100 % етіп қойыңыз.</div></li>
+<li><span>5</span><div><b>AUTO</b> белгісі (төменгі сол жақта) – автоматты есептеу қосулы дегені. Санды өзгерткенде нәтиже өздігінен жаңарады.</div></li>
+</ol>
+</div>
+</div></section>
+
+<style>
+.rules{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:16px;margin-top:24px}
+.rule{border-top:5px solid var(--blue);background:var(--paper);border-radius:0 0 14px 14px;padding:18px}
+.rule .big{font:800 30px "Inter Tight",Inter,sans-serif;color:var(--blue);margin-bottom:6px;display:block}
+.rule .bad{color:#c0392b}.rule .ok{color:var(--green)}
+</style>
+<section id="erezheler"><div class="wrap">
+<h2>Алғашқы сабаққа дейін білетін 5 ереже</h2>
+<p class="lead">Жаңадан бастағандардың қателерінің көбі осы бес ережеге байланысты.</p>
+<div class="rules">
+<div class="rule"><span class="big">:=</span><h3>Мән беру – қос нүкте</h3><p><kbd>:</kbd> пернесін бассаңыз, экранда <span class="mc">:=</span> шығады. <span class="mc">N := 1000</span> – «N-ге 1000 мәнін бер».</p></div>
+<div class="rule"><span class="big">=</span><h3>Нәтиже – теңдік</h3><p><kbd>=</kbd> пернесі есептеп, жауапты көрсетеді: <span class="mc">f = 0.306</span>. Мән беру мен нәтижені шатастырмаңыз.</p></div>
+<div class="rule"><span class="big">0.5</span><h3>Ондық бөлшек – нүкте</h3><p><span class="ok">0.5</span> деп жазыңыз, <span class="bad">0,5</span> емес. Үтір функция аргументтерін бөледі.</p></div>
+<div class="rule"><span class="big">EN</span><h3>Пернетақта – ағылшынша</h3><p>Қазақ (KAZ) раскладкасында бірқатар пернелер басқа белгі береді. Жұмыс алдында <kbd>Win</kbd>+<kbd>Space</kbd> арқылы EN-ге ауыстырыңыз.</p></div>
+<div class="rule"><span class="big">xᵢ</span><h3>Индекс – тік жақша</h3><p><kbd>[</kbd> пернесі төменгі индекс жасайды: <span class="mc">x[i</span> → <span class="mc">xᵢ</span>. Вектордың нөмірленуі 0-ден басталады.</p></div>
+</div>
+</div></section>
+
+<style>
+#perneler{background:var(--paper)}
+.search{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0}
+.search input{flex:1 1 260px;min-height:46px;padding:0 14px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:16px Inter}
+table{border-collapse:collapse;width:100%;background:var(--card);border-radius:12px;overflow:hidden}
+th,td{text-align:left;padding:12px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font:600 14px Inter;color:var(--mute);background:var(--paper)}
+@media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute);font-size:13px}.stack td:empty{display:none}.stack tr{border-bottom:1px solid var(--line);padding-inline:12px}}
+@media(max-width:600px){.keyt tr{grid-template-columns:minmax(0,1fr) auto;column-gap:10px;padding:12px 14px}.keyt td{padding:2px 0!important}.keyt td::before{display:none}.keyt td:nth-child(1){grid-column:1}.keyt td:nth-child(2){grid-column:2;grid-row:1/3;align-self:center;text-align:end}.keyt td:nth-child(3){grid-column:1}.keyt td:nth-child(4){grid-column:1/3;font-size:13px;color:var(--mute)}}
+</style>
+<section id="perneler"><div class="wrap">
+<h2>Пернелер анықтамасы</h2>
+<p class="lead">Тапсырмаларға осы құралдар жеткілікті. Іздеу жолына «қосынды», «график», «түбір» сияқты сөз жазыңыз.</p>
+<div class="search"><input id="q" type="search" placeholder="Мысалы: интеграл" aria-label="Пернелер бойынша іздеу"></div>
+<table class="stack keyt"><thead><tr><th>Не керек</th><th>Не басу керек</th><th>Экранда</th><th>Ескерту</th></tr></thead><tbody id="keys"></tbody></table>
+<p style="margin-top:14px;font-size:14px;color:var(--mute)">Пернелер PTC Mathcad Prime-ның ресми пернелер тізімі бойынша, ағылшын раскладкасы үшін берілген. Пернені есте сақтамасаңыз, «Математика» қойындысындағы «Операторы» тізімін пайдаланыңыз – бәрі сонда.</p>
+</div></section>
+
+<style>
+.lesson-tabs{display:flex;gap:8px;flex-wrap:wrap;margin:20px 0}
+.lesson-tabs button{min-height:46px;padding:0 16px;border-radius:10px;border:1px solid var(--line);background:var(--paper);color:var(--ink);font:600 15px Inter;cursor:pointer}
+.lesson-tabs button[aria-pressed=true]{background:var(--deep);color:#fff;border-color:var(--deep)}
+.lesson{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:start}
+.stepcard{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:22px}
+.prog{height:6px;border-radius:3px;background:var(--line);margin-bottom:16px}.prog i{display:block;height:100%;border-radius:3px;background:var(--orange);transition:width .25s}
+.stepcard .n{font-size:14px;color:var(--mute)}
+.keys{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:12px 0}
+.screen{background:#fff;color:#111;border-radius:10px;padding:16px;min-height:72px;background-image:linear-gradient(#dfe8f3 1px,transparent 1px),linear-gradient(90deg,#dfe8f3 1px,transparent 1px);background-size:14px 14px;border:1px solid #c9d6e4}
+.screen .mc{color:#111;white-space:normal}
+.nav2{display:flex;gap:10px;margin-top:16px}
+.nav2 button{min-height:46px;padding:0 18px;border-radius:10px;border:0;font:600 15px Inter;cursor:pointer;background:var(--blue);color:#fff}
+.nav2 button:disabled{opacity:.4;cursor:default}
+.nav2 .ghost{background:var(--line);color:var(--ink)}
+.final img{width:100%;border-radius:12px;border:1px solid var(--line);display:block}
+@media(max-width:860px){.lesson{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="sabaq"><div class="wrap">
+<h2>Қадамдық сабақтар</h2>
+<p class="lead">Mathcad-ты ашып, қатар орындаңыз. Әр қадамда не басу керек және экранда не көретініңіз жазылған. <kbd>←</kbd> <kbd>→</kbd> пернелерімен де ауысуға болады.</p>
+<div class="lesson-tabs" id="ltabs"></div>
+<div class="lesson">
+<div class="stepcard">
+<div class="prog"><i id="pbar"></i></div>
+<div class="n" id="snum"></div>
+<h3 id="stitle"></h3>
+<p id="stext"></p>
+<div class="keys" id="skeys"></div>
+<div class="screen"><div class="mc" id="sscreen"></div></div>
+<div class="nav2"><button class="ghost" id="prev">← Артқа</button><button id="next">Келесі →</button></div>
+</div>
+<figure class="final" style="margin:0"><div class="sheet" id="limg"></div><figcaption id="lcap" style="font-size:14px;color:var(--mute);margin-top:8px"></figcaption></figure>
+</div>
+</div></section>
+
+<style>
+#trenazher{background:var(--deep);color:#fff}
+#trenazher .lead{color:#cfe0f2}
+.sim{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:28px;align-items:start;margin-top:22px}
+.ctrl label{display:block;font-weight:600;margin:16px 0 6px}
+.ctrl select,.ctrl input[type=range]{width:100%;min-height:44px;font:16px Inter}
+.ctrl select{border-radius:10px;padding:0 10px;background:#ffffff14;color:#fff;border:1px solid #ffffff33}
+.ctrl select option{color:#111}
+.out{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:18px}
+.out div{background:#ffffff12;border-radius:12px;padding:14px}.out span{font-size:13px;color:#cfe0f2}.out b{display:block;font:800 26px "Inter Tight",Inter,sans-serif}
+.code{background:#fff;color:#111;border-radius:10px;padding:14px;margin-top:16px;font-size:14px}
+canvas{width:100%;aspect-ratio:1;background:#fff;border-radius:12px;display:block}
+.hist{margin-top:14px;font-size:14px;color:#cfe0f2}
+.go{background:var(--orange);color:#1b1006}
+@media(max-width:860px){.sim{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="trenazher"><div class="wrap">
+<h2>Тренажер: Mathcad парақта не есептейді?</h2>
+<p class="lead">Mathcad-тағы Монте-Карло парағы дәл осылай жұмыс істейді: N кездейсоқ нүкте алынады, қолайлылары саналады, жиілік ықтималдыққа жақындайды. Алдымен болжам жасап, кейін «Есептеу» батырмасын басыңыз.</p>
+<div class="sim">
+<div class="ctrl">
+<label for="task">Есеп</label>
+<select id="task"><option value="bus">Автобус есебі (күту ≤ 3 мин)</option><option value="circ">Шаршыдағы дөңгелек және π</option><option value="meet">Кездесу есебі (15 минут күту)</option></select>
+<label for="n">Сынақтар саны: <span id="nlab">1000</span></label>
+<input id="n" type="range" min="1" max="5" step="0.01" value="3" aria-label="Сынақтар саны">
+<label for="guess">Менің болжамым (0–1)</label>
+<input id="guess" type="range" min="0" max="1" step="0.01" value="0.5" aria-label="Болжам"><div id="glab">0.50</div>
+<div style="display:flex;gap:10px;margin-top:16px;flex-wrap:wrap"><button class="btn go" id="run">Есептеу</button><button class="btn sec" style="background:#ffffff1f;color:#fff" id="again">Тағы бір рет</button></div>
+<div class="out"><div><span>Жиілік f</span><b id="of">–</b></div><div><span>Теория P</span><b id="op">–</b></div><div><span>Айырма</span><b id="oe">–</b></div></div>
+<div class="code"><div style="font-size:12px;color:#555;margin-bottom:4px">Mathcad-тағы осы есептің өрнегі</div><div class="mc" id="ocode" style="white-space:pre-line"></div></div>
+<p class="hist" id="ohist"></p>
+</div>
+<canvas id="cv" width="560" height="560" aria-label="Кездейсоқ нүктелер суреті"></canvas>
+</div>
+</div></section>
+
+<style>
+.quiz{max-width:760px;margin-top:22px}
+.q{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:20px;margin-bottom:14px}
+.opts{display:grid;gap:8px;margin-top:10px}
+.opts button{text-align:left;min-height:46px;padding:10px 14px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:15px Inter;cursor:pointer}
+.opts button.right{background:light-dark(#e3f4ea,#16372a);border-color:var(--green)}
+.opts button.wrong{background:light-dark(#fbe5e1,#3a1d19);border-color:#c0392b}
+.fb{margin-top:10px;font-size:15px}
+.score{font:800 22px "Inter Tight",Inter,sans-serif;margin-top:10px}
+</style>
+<section id="test"><div class="wrap">
+<h2>Өзіңізді тексеріңіз</h2>
+<p class="lead">8 сұрақ. Жауапты бассаңыз, дұрыс па, жоқ па – бірден көрінеді.</p>
+<div class="quiz" id="quiz"></div>
+<div class="score" id="score"></div>
+</div></section>
+
+<style>
+#tapsyrmalar{background:var(--paper)}
+.tasks{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:16px;margin-top:22px}
+.task{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
+.task img{width:100%;height:170px;object-fit:cover;object-position:top left;display:block;border-bottom:1px solid var(--line);background:#fff}
+.task div{padding:14px 16px}
+.task .lv{font-size:13px;font-weight:600;color:var(--blue)}
+.task code{font-size:13px;color:var(--mute)}
+.dl{display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin-top:22px}
+.dl .btn{background:var(--orange);color:#1b1006}
+</style>
+<section id="tapsyrmalar"><div class="wrap">
+<h2>10 тапсырманың дайын парақтары</h2>
+<p class="lead">Әр парақты ашып, тек көрсетілген шаманы өзгертіңіз де, нәтиже қалай өзгеретінін бақылаңыз. Бірінші – болжам, сосын тәжірибе, соңында теориямен салыстыру.</p>
+<div class="dl"><a class="btn" id="dlbtn" href="Mathcad_paraqtar.zip" download>15 парақты жүктеу (.zip)</a><span id="dlmsg" style="font-size:14px;color:var(--mute)">Барлық парақ (.mcdx) бір архивте. Архивті ашып, файлды Mathcad-та Ctrl+O арқылы ашыңыз.</span></div>
+<div class="tasks" id="tasks"></div>
+</div></section>
+
+<style>
+details{background:var(--paper);border:1px solid var(--line);border-radius:12px;margin-bottom:10px;padding:0 18px}
+summary{cursor:pointer;font-weight:600;min-height:52px;display:flex;align-items:center}
+details p{margin:0 0 16px}
+footer{background:var(--deep);color:#cfe0f2;padding:28px 0;font-size:14px}
+</style>
+<section id="qateler"><div class="wrap" style="max-width:860px">
+<h2>Жиі кездесетін қиындықтар</h2>
+<div id="faq"></div>
+</div></section>
+
+<footer><div class="wrap">«Геометриялық ықтималдықтар мен қайталанатын сынақтарды оқытуда цифрлық технологияларды қолдану әдістемесі» оқу-зерттеу жобасының өнімі. Қ. Жұбанов атындағы Ақтөбе өңірлік университеті, 2026. Парақтар PTC Mathcad Express Prime 12-де жасалған.</div></footer>
+
+<script>
+new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true});
+{
+const $=id=>document.getElementById(id);
+const K=s=>s.split(/\s*,\s*/).map(p=>p.split('+').map(k=>`<kbd>${k}</kbd>`).join('+')).join(', ');
+
+/* ribbon tabs */
+const tabs=[
+['Математика','Ең жиі қолданылатын қойынды. «Операторы» тізімінде Σ, ∫, √, 1..n (ауқым), салыстыру белгілері; «Символы» – грек әріптері; «Константы» – π, e; «Текстовое поле» – түсініктеме жазу.'],
+['Функции','Барлық функциялардың тізімі: runif, rnd, combin, exp, ceil, max. Функцияның атын білмесеңіз, осы жерден іздейсіз.'],
+['Графики','«Вставить график» → «XY-график» (немесе Ctrl+2). Осьтердің қасындағы бос орындарға айнымалылар жазылады.'],
+['Матрицы/таблицы','Векторлар мен матрицалар. Біздің тапсырмаларда көп қажет емес: векторларды runif өзі жасайды.'],
+['Расчет','Есептеуді басқарады. Кездейсоқ сандарды жаңарту үшін парақты осы жерден қайта есептейсіз.'],
+['Документ','Бет өлшемі, торды көрсету/жасыру, колонтитулдар. Парақты басып шығару алдында керек.'],
+['Ввод/вывод','Excel файлдарынан деректерді оқу немесе оларға жазу. Бастапқы деңгейде қажет емес.']];
+const rb=$('ribbon');rb.innerHTML=tabs.map((t,i)=>`<button type="button" aria-pressed="${i==0}" data-i="${i}">${t[0]}</button>`).join('');
+const showTab=i=>{rb.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.i==i));$('tabinfo').innerHTML=`<h3>${tabs[i][0]}</h3><p style="margin:0">${tabs[i][1]}</p>`};
+rb.addEventListener('click',e=>{const b=e.target.closest('button');if(b)showTab(+b.dataset.i)});showTab(0);
+
+/* keys */
+const keys=[
+['Мән беру','  :','N := 1000','Айнымалының атын жазып, қос нүкте'],
+['Нәтижені көру','=','f = 0.306','Өрнектен кейін'],
+['Төменгі индекс','[','xᵢ','x[i деп теріңіз'],
+['Дәреже','^','x²','Дәрежеден шығу үшін → немесе бос орын'],
+['Бөлшек','/','1/N','Алымнан кейін басыңыз'],
+['Көбейту','*','4·f',''],
+['Модуль','|','|x − y|','x-y өрнегін белгілеп, | басыңыз'],
+['Квадрат түбір','\\','√(npq)','«Операторы» тізімінде де бар'],
+['Ауқым (1..n)','«Операторы» → m..n','i := 0..N − 1','Екі нүкте (..) теріп те жазуға болады'],
+['Қосынды Σ','Ctrl+Shift+4','Σᵢ (tᵢ ≤ 3)','Немесе «Операторы» → Σ'],
+['Анықталған интеграл','Ctrl+Shift+I','∫₀ˣ … dt','Немесе «Операторы» → ∫'],
+['Кіші немесе тең ≤','Ctrl+9','tᵢ ≤ 3','≥ үшін Ctrl+0'],
+['Логикалық теңдік','Ctrl+=','Dⱼ = 6','Жай = нәтиже береді, бұл – салыстыру'],
+['Грек әрпі','p, Ctrl+G','π','Латын әрпін жазып, Ctrl+G'],
+['Функция анықтау','f(x) :','Pb(k) := combin(n,k)·pᵏ·qⁿ⁻ᵏ','Атауы, жақша, айнымалы, сосын :'],
+['Кездейсоқ сандар','runif(N,a,b)','t := runif(N, 0, 10)','[a; b] аралығында N сан'],
+['Бір кездейсоқ сан','rnd(1)','rnd(1) < 0.5','[0; 1) аралығында'],
+['Терулер саны','combin(n,k)','combin(10, 5) = 252','Cₙᵏ'],
+['XY-график','Ctrl+2','—','Немесе «Графики» → «Вставить график»'],
+['Мәтін жазу','«Текстовое поле»','—','Түсініктеме үшін'],
+['Өрнекті белгілеу','Пробел','—','Бірнеше рет басқанда белгілеу ұлғаяды']];
+const kb=$('keys');
+const drawKeys=f=>{f=(f||'').toLowerCase();kb.innerHTML=keys.filter(r=>r.join(' ').toLowerCase().includes(f)).map(r=>`<tr><td><b>${r[0]}</b></td><td>${/[«(]/.test(r[1])?'<span>'+r[1]+'</span>':K(r[1].trim())}</td><td><span class="mc">${r[2]}</span></td><td>${r[3]}</td></tr>`).join('')||'<tr><td colspan="4">Ештеңе табылмады</td></tr>'};
+$('q').addEventListener('input',e=>drawKeys(e.target.value));drawKeys('');
+
+/* lessons */
+const L=[
+{name:'1. Автобус есебі',sheet:['N := 1000      i := 0..N − 1','t := runif(N, 0, 10)','f := (1/N)·Σ<sub>i</sub> (t<sub>i</sub> ≤ 3)','f = 0.306','P := 3/10      P = 0.3'],cap:'Сабақ соңында парағыңыз осындай болады (01_avtobus.mcdx).',steps:[
+['Жаңа парақ ашу','Mathcad-ты ашыңыз. Бос парақ өзі ашылады. Пернетақтаны EN тіліне ауыстырыңыз.','Ctrl+N','бос тор парақ'],
+['Сынақтар санын беру','Тордың жоғарғы сол жағын шертіп, N әрпін, сосын қос нүктені, сосын 1000 санын жазыңыз. Бос жерді шертіңіз.','N|:|1000','N := 1000'],
+['Ауқымды айнымалы','Оң жаққа i : 0 деп жазып, «Операторы» тізімінен m..n таңдаңыз, екінші орынға N-1 жазыңыз.','i|:|0|..|N|-|1','i := 0..N − 1'],
+['Кездейсоқ күту уақыттары','Төменірек t : runif(N,0,10) деп жазыңыз. Бұл [0; 10] минут аралығындағы 1000 кездейсоқ сан.','t|:|runif(N,0,10)','t := runif(N, 0, 10)'],
+['Қолайлыларды санау','f : 1/N деп жазып, бөлшектен шыққан соң * басыңыз, Ctrl+Shift+4 арқылы Σ қойыңыз. Төменгі орынға i, жақша ішіне t[i ≤ 3 жазыңыз (≤ – Ctrl+9).','f|:|1/N|*|Ctrl+Shift+4|t|[|i|Ctrl+9|3','f := (1/N)·Σᵢ (tᵢ ≤ 3)'],
+['Нәтижені шығару','Төменге f = деп жазыңыз. Логикалық өрнек ақиқат болса 1, жалған болса 0 – сондықтан Σ қолайлы нәтижелер санын береді.','f|=','f = 0.306'],
+['Теориямен салыстыру','P : 3/10 деп, жанына P = деп жазыңыз. Жиілік 0,3-ке жақын ба? N-ді 10 000-ға өзгертіп, айырманы қайта бақылаңыз.','P|:|3/10|P|=','P := 3/10     P = 0.3']]},
+{name:'2. Өз функциям: Бернулли',sheet:['Pb(k, n, p) := combin(n, k)·p<sup>k</sup>·(1 − p)<sup>n − k</sup>','Pb(5, 10, 0.5) = 0.2461','24·0.6 − 0.4 = 14      24·0.6 + 0.6 = 15','Pb(14, 24, 0.6) = 0.1612','Pb(15, 24, 0.6) = 0.1612'],cap:'Сабақ соңында парағыңыз осындай болады (07_bernulli.mcdx).',steps:[
+['Функция анықтау','Pb(k,n,p) деп жазып, қос нүкте басыңыз. Оң жағына Бернулли формуласын жазасыз.','Pb(k,n,p)|:','Pb(k, n, p) :='],
+['Формуланы жазу','combin(n,k)*p^k → *(1-p)^(n-k) деп жазыңыз. Дәрежеден шығу үшін → пернесін басыңыз.','combin(n,k)|*|p|^|k|→|*|(1-p)|^|(n-k)','Pb(k, n, p) := combin(n, k)·pᵏ·(1 − p)ⁿ⁻ᵏ'],
+['Функцияны шақыру','Төменге Pb(5,10,0.5)= деп жазыңыз. Тиынды 10 рет лақтырғанда дәл 5 елтаңба түсу ықтималдығы шығады.','Pb(5,10,0.5)|=','Pb(5, 10, 0.5) = 0.2461'],
+['Ең ықтимал санды тексеру','Pb(14,24,0.6)= және Pb(15,24,0.6)= деп жазыңыз. Екеуі бірдей – ең ықтимал сан екеу!','Pb(14,24,0.6)|=','Pb(14, 24, 0.6) = 0.1612']]},
+{name:'3. График салу',sheet:['n := 40      p := 0.3      k := 0..n','B<sub>k</sub> := combin(n, k)·p<sup>k</sup>·(1 − p)<sup>n − k</sup>','[ XY-график: k бойынша B<sub>k</sub> және G<sub>k</sub> ]'],cap:'Дайын графикті 08b_binomdyq_grafik.mcdx парағынан көріңіз.',steps:[
+['Деректерді дайындау','Алдымен n : 40, p : 0.3, k : 0..n анықтаңыз және Bₖ мәндерін Pb функциясымен беріңіз.','n|:|40|k|:|0|..|n','k := 0..n'],
+['Графикті қою','Бос жерді шертіп, Ctrl+2 басыңыз (немесе «Графики» → «Вставить график» → «XY-график»). Бос жақтау пайда болады.','Ctrl+2','бос XY-график'],
+['Осьтерді толтыру','Төменгі осьтің ортасындағы орынға k, сол жақтағы орынға B[k жазыңыз. Бос жерді шертсеңіз, график сызылады.','k|B|[|k','k бойынша Bₖ'],
+['Екінші қисық қосу','Сол жақ осьтегі B[k өрнегінің соңында тұрып, Shift+Enter басыңыз да, екінші өрнекті (мысалы, Gₖ) жазыңыз.','Shift+Enter','Bₖ және Gₖ'],
+['Сызық түрін өзгерту','Графиктегі қисықты белгілеп, «Графики» қойындысынан бағана (stems/bars) немесе нүкте түрін таңдаңыз.','—','бағаналар + қисық']]}];
+let li=0,si=0;
+const lt=$('ltabs');lt.innerHTML=L.map((l,i)=>`<button type="button" aria-pressed="${i==0}" data-i="${i}">${l.name}</button>`).join('');
+const keyHtml=s=>s.split('|').map(k=>k==='—'?'':(k.length<=3||/Ctrl|Shift|Enter/.test(k))?K(k):`<kbd>${k}</kbd>`).join(' ');
+const drawStep=()=>{const l=L[li],s=l.steps[si];$('snum').textContent=`Қадам ${si+1} / ${l.steps.length}`;$('stitle').textContent=s[0];$('stext').textContent=s[1];$('skeys').innerHTML=keyHtml(s[2]);$('sscreen').textContent=s[3];$('pbar').style.width=((si+1)/l.steps.length*100)+'%';$('prev').disabled=si==0;$('next').textContent=si==l.steps.length-1?'Дайын ✓':'Келесі →';$('limg').innerHTML=l.sheet.map(x=>`<div${/ = /.test(x)&&!/:=/.test(x)?' class="r"':''}>${x}</div>`).join('');$('lcap').textContent=l.cap};
+lt.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;li=+b.dataset.i;si=0;lt.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));drawStep()});
+$('prev').onclick=()=>{if(si>0){si--;drawStep()}};
+$('next').onclick=()=>{if(si<L[li].steps.length-1){si++;drawStep()}else if(li<L.length-1){lt.querySelectorAll('button')[li+1].click()}};
+addEventListener('keydown',e=>{const r=$('sabaq').getBoundingClientRect();if(r.top>innerHeight||r.bottom<0||/INPUT|SELECT/.test(document.activeElement.tagName))return;if(e.key==='ArrowRight')$('next').click();if(e.key==='ArrowLeft')$('prev').click()});
+drawStep();
+
+/* simulator */
+const cv=$('cv'),cx=cv.getContext('2d');
+const T={bus:{p:0.3,code:'t := runif(N, 0, 10)    f := (1/N)·Σᵢ (tᵢ ≤ 3)'},circ:{p:Math.PI/4,code:'x := runif(N, −1, 1)   y := runif(N, −1, 1)   f := (1/N)·Σᵢ (xᵢ² + yᵢ² ≤ 1)'},meet:{p:7/16,code:'x := runif(N, 0, 60)   y := runif(N, 0, 60)   f := (1/N)·Σᵢ (|xᵢ − yᵢ| ≤ 15)'}};
+const N=()=>Math.round(10**+$('n').value);
+const hist=[];
+const draw=(task,pts)=>{const w=cv.width;cx.clearRect(0,0,w,w);cx.fillStyle='#fff';cx.fillRect(0,0,w,w);cx.strokeStyle='#e3ebf4';for(let i=0;i<=w;i+=28){cx.beginPath();cx.moveTo(i,0);cx.lineTo(i,w);cx.moveTo(0,i);cx.lineTo(w,i);cx.stroke()}
+cx.strokeStyle='#1f5fa8';cx.lineWidth=2;const m=40,s=w-2*m;
+if(task==='circ'){cx.strokeRect(m,m,s,s);cx.beginPath();cx.arc(w/2,w/2,s/2,0,7);cx.stroke()}
+if(task==='meet'){cx.strokeRect(m,m,s,s);cx.beginPath();cx.moveTo(m,m+s-s/4);cx.lineTo(m+s*3/4,m);cx.moveTo(m+s/4,m+s);cx.lineTo(m+s,m+s/4);cx.stroke()}
+if(task==='bus'){cx.beginPath();cx.moveTo(m,w/2);cx.lineTo(m+s,w/2);cx.stroke();cx.fillStyle='#333';cx.font='16px Inter';cx.fillText('0',m-4,w/2+95);cx.fillText('3 мин',m+s*.3-16,w/2+95);cx.fillText('10 мин',m+s-46,w/2+95);cx.fillStyle='#e8833a33';cx.fillRect(m,w/2-60,s*.3,120)}
+cx.lineWidth=1;const show=pts.slice(0,4000);for(const [x,y,ok] of show){cx.fillStyle=ok?'#1f5fa8':'#e8833a';cx.beginPath();cx.arc(m+x*s,m+(1-y)*s,show.length>1500?1.6:2.6,0,7);cx.fill()}
+if(pts.length>4000){cx.fillStyle='#333';cx.font='14px Inter';cx.fillText(`суретте ${show.length} нүкте көрсетілді`,m,w-12)}};
+const run=()=>{const task=$('task').value,n=N();let k=0;const pts=[];
+for(let i=0;i<n;i++){let x,y,ok;if(task==='bus'){x=Math.random();y=0.5+(Math.random()-.5)*.2;ok=x*10<=3}else if(task==='circ'){x=Math.random();y=Math.random();ok=(2*x-1)**2+(2*y-1)**2<=1}else{x=Math.random();y=Math.random();ok=Math.abs(60*x-60*y)<=15}if(ok)k++;if(i<4000)pts.push([x,y,ok])}
+const f=k/n,p=T[task].p;$('of').textContent=f.toFixed(4);$('op').textContent=p.toFixed(4);$('oe').textContent=Math.abs(f-p).toFixed(4);
+draw(task,pts);const g=+$('guess').value;hist.unshift(`N = ${n.toLocaleString('ru')}: f = ${f.toFixed(4)}`);hist.length=Math.min(hist.length,4);
+$('ohist').textContent=`Болжамыңыз ${g.toFixed(2)} еді, теориядан айырмасы ${Math.abs(g-p).toFixed(2)}. ${task==='circ'?`π-дің бағасы 4f = ${(4*f).toFixed(4)}. `:''}Соңғы есептеулер: ${hist.join(' · ')}`};
+const sync=()=>{$('nlab').textContent=N().toLocaleString('ru');$('ocode').textContent='N := '+N()+'\ni := 0..N − 1\n'+T[$('task').value].code.replace(/\s{3,}/g,'\n')};
+$('n').oninput=sync;$('task').onchange=()=>{hist.length=0;sync();draw($('task').value,[])};$('guess').oninput=()=>$('glab').textContent=(+$('guess').value).toFixed(2);
+$('run').onclick=run;$('again').onclick=run;sync();draw('bus',[]);
+
+/* quiz */
+const Q=[
+['Mathcad-та айнымалыға мән беру үшін қай пернені басасыз?',[': (қос нүкте)','= (теңдік)','Enter'],0,'Қос нүкте := белгісін береді. Теңдік нәтижені көрсетеді.'],
+['0,5 санын Mathcad-та қалай жазу керек?',['0,5','0.5','½'],1,'Ондық бөлшек нүктемен жазылады, үтір аргументтерді бөледі.'],
+['xᵢ индексін қалай жазасыз?',['x_i','x[i','x(i)'],1,'Тік жақша [ төменгі индекс жасайды.'],
+['runif(1000, 0, 10) не береді?',['0-ден 10-ға дейінгі 1000 кездейсоқ сан','10 кездейсоқ сан','1000 санын 10-ға бөледі'],0,'runif(N, a, b) – [a; b] аралығындағы N бірқалыпты кездейсоқ сан.'],
+['Неге Σᵢ (tᵢ ≤ 3) қолайлы нәтижелер санын береді?',['Mathcad тек оң сандарды қосады','Ақиқат өрнек 1-ге, жалғаны 0-ге тең','Σ әрдайым бүтін сан береді'],1,'Логикалық өрнек 1 немесе 0 болғандықтан, қосынды шартты орындағандарды санайды.'],
+['Жиілік теориялық мәннен 0,02-ге өзгеше шықты. Бұл не дегені?',['Парақта қате бар','Кездейсоқ ауытқу: N-ді арттыру керек','Теория дұрыс емес'],1,'Жиілік – ықтималдықтың жуық бағасы. N артқан сайын айырма кемиді.'],
+['Сынақтар санын 100 есе арттырсақ, жиіліктің қателігі шамамен қалай өзгереді?',['100 есе кемиді','10 есе кемиді','өзгермейді'],1,'Қателік √(p(1−p)/N)-ге пропорционал, яғни √100 = 10 есе кемиді.'],
+['Өрнек қызыл түске боялды. Алдымен нені тексересіз?',['Компьютерді қайта қосу','Айнымалы жоғарырақ анықталған ба, белгі дұрыс па','Масштабты үлкейту'],1,'Mathcad жоғарыдан төменге оқиды: анықталмаған айнымалы – ең жиі себеп.']];
+let right=0,done=0;
+$('quiz').innerHTML=Q.map((q,i)=>`<div class="q"><b>${i+1}. ${q[0]}</b><div class="opts">${q[1].map((o,j)=>`<button type="button" data-q="${i}" data-j="${j}">${o}</button>`).join('')}</div><div class="fb" id="fb${i}" aria-live="polite"></div></div>`).join('');
+$('quiz').addEventListener('click',e=>{const b=e.target.closest('button[data-q]');if(!b)return;const i=+b.dataset.q,j=+b.dataset.j,box=b.parentElement;if(box.dataset.done)return;box.dataset.done=1;done++;const ok=j===Q[i][2];if(ok)right++;box.querySelectorAll('button').forEach(x=>{if(+x.dataset.j===Q[i][2])x.classList.add('right');else if(x===b)x.classList.add('wrong')});$('fb'+i).textContent=(ok?'Дұрыс! ':'Қате. ')+Q[i][3];if(done===Q.length)$('score').textContent=`Нәтиже: ${right} / ${Q.length}`});
+
+/* tasks */
+const tasks=[
+['Автобус есебі','I','01_avtobus','fig03','N','f ≈ 0,3'],
+['Шаршыдағы дөңгелек, π','I','02_dongelek','fig04','N','f ≈ 0,785; 4f ≈ π'],
+['Кездесу есебі','II','03_kezdesu','fig05','N, T','f ≈ 7/16 = 0,4375'],
+['Бюффон инесі','III','04_buffon','fig06','N','K/N ≈ 1/π'],
+['Бертран парадоксы','III','05_bertran','fig07','N','1/3; 1/2; 1/4'],
+['Гальтон тақтасы','I','06_galton','mp5','M','F₃ ≈ 0,3125'],
+['Бернулли формуласы','I','07_bernulli','fig09','k, n, p','P₁₀(5) ≈ 0,2461'],
+['Биномдық үлестірім','II','08_binomdyq','mp4','n, p','δ ≈ 0,0044'],
+['Үлкен сандар заңы','II','09_ulken_sandar_zany','fig10','—','f → 1/6'],
+['Муавр–Лаплас, Пуассон','III','10_muavr_laplas','fig11','n, p','0,0498; 0,9008']];
+const S=[
+['t := runif(N, 0, 10)','f := (1/N)·Σ<sub>i</sub> (t<sub>i</sub> ≤ 3)','f = 0.306'],
+['x, y := runif(N, −1, 1)','f := (1/N)·Σ<sub>i</sub> (x<sub>i</sub><sup>2</sup> + y<sub>i</sub><sup>2</sup> ≤ 1)','4·f = 3.103'],
+['x, y := runif(N, 0, 60)','f := (1/N)·Σ<sub>i</sub> (|x<sub>i</sub> − y<sub>i</sub>| ≤ T)','f = 0.4419'],
+['d := runif(N, 0, a/2)','K := Σ<sub>i</sub> (d<sub>i</sub> ≤ (l/2)·sin(θ<sub>i</sub>))','K/N = 0.3186'],
+['f_a = 0.3336','f_b = 0.499','f_c = 0.2462'],
+['M := 1000','F<sub>3</sub> ≈ 0.31','combin(6, 3)/2<sup>6</sup> = 0.3125'],
+['Pb(k, n, p) := combin(n, k)·p<sup>k</sup>·…','Pb(5, 10, 0.5) = 0.2461'],
+['B<sub>k</sub> := combin(n, k)·p<sup>k</sup>·q<sup>n − k</sup>','B<sub>12</sub> = 0.1366','δ = 0.0044'],
+['D<sub>i</sub> := ceil(6·rnd(1))','F<sub>1999</sub> = 0.171','1/6 = 0.1667'],
+['Pb(80) = 0.0498','Σ<sub>k=70</sub><sup>100</sup> Pb(k) = 0.9008','Φ(2.5) − Φ(−1.25) = 0.8881']];
+$('tasks').innerHTML=tasks.map((t,i)=>`<article class="task"><div class="sheet" style="border-radius:0;border-width:0 0 1px;font-size:14px;line-height:1.9;padding:12px 14px">${S[i].map(x=>`<div>${x}</div>`).join('')}</div><div><span class="lv">${i+1}-тапсырма · ${t[1]} деңгей</span><h3 style="margin:4px 0 6px">${t[0]}</h3><code>${t[2]}.mcdx</code><p style="margin:8px 0 0;font-size:15px">Өзгертілетін шама: <b>${t[4]}</b><br>Күтілетін нәтиже: <b>${t[5]}</b></p></div></article>`).join('');
+/* faq */
+const F=[
+['«расширенная возможность» деген хабар шықты','Бұл функция тегін Express нұсқасында жабық (mean, dbinom, pnorm, root т.б.). Оның орнына формуланы өзіңіз жазыңыз: Бернулли үшін combin(n,k)·pᵏ·qⁿ⁻ᵏ, қалыпты тығыздық үшін exp арқылы.'],
+['Санды өзгерттім, бірақ нәтиже өзгермеді','Бос жерді шертіңіз немесе Enter басыңыз – өрнек сонда ғана қабылданады. Төменгі сол жақта AUTO жазуы тұрғанын тексеріңіз.'],
+['Жиілік әр жолы әртүрлі шығады','Бұл қате емес: әр есептеуде жаңа кездейсоқ сандар алынады. Осы тербелістің N артқан сайын қалай кемитінін бақылау – тапсырманың өзі.'],
+['Есептеу өте баяу','N тым үлкен. Бастапқыда 1000–10 000 жеткілікті, Бюффон мен Бертран үшін 100 000-нан аспаңыз.'],
+[': басқанда := шықпайды','Пернетақта қазақ немесе орыс тілінде тұр. EN-ге ауыстырып, қайта көріңіз.'],
+['Парақта «Создано в PTC Mathcad Express» жазуы бар','Бұл тегін нұсқаның су таңбасы, есептеулерге әсер етпейді.'],
+['Графикте ештеңе көрінбейді','Осьтердегі айнымалылар жоғарырақ анықталған ба, тексеріңіз. k ауқымды айнымалы болуы керек (k := 0..n), ал Bₖ – индекспен жазылуы тиіс.']];
+$('faq').innerHTML=F.map(f=>`<details><summary>${f[0]}</summary><p>${f[1]}</p></details>`).join('');
+}
+</script>
+</body>
+</html>
